@@ -41,11 +41,11 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-        <junit.jupiter.version>5.1.1</junit.jupiter.version>
-        <junit.platform.version>1.1.1</junit.platform.version>
+        <junit.jupiter.version>5.10.2</junit.jupiter.version>
+        <junit.platform.version>1.10.2</junit.platform.version>
 
         <junit.version>4.12</junit.version>
-        <junit.vintage.version>5.1.1</junit.vintage.version>
+        <junit.vintage.version>5.10.2</junit.vintage.version>
 
         <cucumber.version>1.2.5</cucumber.version>
         <assertj.version>3.9.1</assertj.version>
@@ -65,7 +65,7 @@
 		<projectinfo.plugin.version>2.9</projectinfo.plugin.version>
 		<pmd.plugin.version>3.9.0</pmd.plugin.version>
 		<shade.plugin.version>3.1.0</shade.plugin.version>
-		<surefire.plugin.version>2.19.1</surefire.plugin.version>
+		<surefire.plugin.version>2.22.2</surefire.plugin.version>
 
 	</properties>
 
@@ -153,6 +153,38 @@
 
 	<build>
 		<plugins>
+
+			<!-- TESI: PITest (mutation testing standard) - aggiunto 2026-10-17,
+			     vedi Universitas/Tesi/pitest_guida.md. Rimovibile con:
+			     git checkout pom.xml -->
+			<plugin>
+				<groupId>org.pitest</groupId>
+				<artifactId>pitest-maven</artifactId>
+				<version>1.15.0</version>
+				<dependencies>
+					<dependency>
+						<groupId>org.pitest</groupId>
+						<artifactId>pitest-junit5-plugin</artifactId>
+						<version>1.2.1</version>
+					</dependency>
+				</dependencies>
+				<configuration>
+					<targetClasses>
+						<param>nl.tudelft.jpacman.*</param>
+					</targetClasses>
+					<excludedClasses>
+						<param>nl.tudelft.jpacman.ui.*</param>
+					</excludedClasses>
+					<targetTests>
+						<param>nl.tudelft.jpacman.*</param>
+					</targetTests>
+					<threads>6</threads>
+					<timestampedReports>false</timestampedReports>
+					<features>
+						<feature>-MACOS_FOCUS</feature>
+					</features>
+				</configuration>
+			</plugin>
 
 		    <plugin>
 		        <groupId>org.apache.maven.plugins</groupId>
@@ -291,23 +323,6 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>${surefire.plugin.version}</version>
-				<dependencies>
-					<dependency>
-						<groupId>org.junit.platform</groupId>
-						<artifactId>junit-platform-surefire-provider</artifactId>
-						<version>${junit.platform.version}</version>
-					</dependency>
-					<dependency>
-						<groupId>org.junit.jupiter</groupId>
-						<artifactId>junit-jupiter-engine</artifactId>
-						<version>${junit.jupiter.version}</version>
-					</dependency>
-					<dependency>
-						<groupId>org.junit.vintage</groupId>
-						<artifactId>junit-vintage-engine</artifactId>
-						<version>${junit.vintage.version}</version>
-					</dependency>
-				</dependencies>
 				<configuration>
 					<trimStackTrace>false</trimStackTrace>
 				</configuration>
