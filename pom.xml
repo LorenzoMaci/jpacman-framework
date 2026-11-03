@@ -172,7 +172,7 @@
 					<dependency>
 						<groupId>it.unict.tesi</groupId>
 						<artifactId>pitest-oo-operators</artifactId>
-						<version>0.1.0</version>
+						<version>0.2.0</version>
 					</dependency>
 				</dependencies>
 				<configuration>
@@ -481,7 +481,7 @@
 	</reporting>
 	<!-- TESI Fase C: scelta degli operatori di mutazione.
 	     (nessun profilo)  operatori standard di PITest, come nella Fase B
-	     -Poo              solo gli operatori OO della tesi
+	     -Poo              solo gli operatori OO della tesi (operatore 1 + operatore 2)
 	     -Poo-all          operatori standard + operatori OO -->
 	<profiles>
 		<profile>
@@ -494,6 +494,7 @@
 						<configuration>
 							<mutators>
 								<mutator>OO_CLASS_SWAP</mutator>
+								<mutator>OO_SIBLING_DISPATCH</mutator>
 							</mutators>
 							<jvmArgs>
 								<value>-Doo.sut.roots=${project.build.outputDirectory}</value>
@@ -514,6 +515,7 @@
 							<mutators>
 								<mutator>DEFAULTS</mutator>
 								<mutator>OO_CLASS_SWAP</mutator>
+								<mutator>OO_SIBLING_DISPATCH</mutator>
 							</mutators>
 							<jvmArgs>
 								<value>-Doo.sut.roots=${project.build.outputDirectory}</value>
