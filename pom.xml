@@ -512,8 +512,22 @@
 						<groupId>org.pitest</groupId>
 						<artifactId>pitest-maven</artifactId>
 						<configuration>
+							<!-- Gli 11 operatori che PITest 1.15.0 usa quando non si
+							     specifica nulla (come nella Fase B). Attenzione: il gruppo
+							     DEFAULTS scritto qui NON e' la stessa cosa, perche' contiene
+							     REMOVE_CONDITIONALS_* al posto di NEGATE_CONDITIONALS. -->
 							<mutators>
-								<mutator>DEFAULTS</mutator>
+								<mutator>CONDITIONALS_BOUNDARY</mutator>
+								<mutator>INCREMENTS</mutator>
+								<mutator>INVERT_NEGS</mutator>
+								<mutator>MATH</mutator>
+								<mutator>NEGATE_CONDITIONALS</mutator>
+								<mutator>VOID_METHOD_CALLS</mutator>
+								<mutator>EMPTY_RETURNS</mutator>
+								<mutator>FALSE_RETURNS</mutator>
+								<mutator>TRUE_RETURNS</mutator>
+								<mutator>NULL_RETURNS</mutator>
+								<mutator>PRIMITIVE_RETURNS</mutator>
 								<mutator>OO_CLASS_SWAP</mutator>
 								<mutator>OO_SIBLING_DISPATCH</mutator>
 							</mutators>
