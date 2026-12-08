@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	
+	<!-- Modificato da Lorenzo Maci (2026) per la tesi di laurea "Estensione del
+	     tool di Mutation Testing PITest con operatori per lo scambio di classi e
+	     di istanze" (Università di Catania): aggiornamento delle dipendenze di
+	     test, configurazione di PITest e profili oo / oo-all per il plugin
+	     pitest-oo-operators. Le modifiche sono segnalate dai commenti "TESI". -->
 
 	<groupId>nl.tudelft.jpacman</groupId>
 	<artifactId>jpacman-framework</artifactId>
